@@ -1,0 +1,169 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+PYTHON="${ROOT_DIR}/venv/bin/python"
+PYTHON_VERSION="3.13.12"
+PYINSTALLER_VERSION="6.21.0"
+BUILD_ROOT="${ROOT_DIR}/build/macos-release"
+PYINSTALLER_WORK="${BUILD_ROOT}/work"
+PYINSTALLER_DIST="${BUILD_ROOT}/dist"
+DEPENDENCIES_FILE="${BUILD_ROOT}/dependencies.json"
+BUILD_LICENSES_DIR="${BUILD_ROOT}/Licenses"
+STAR_CATALOGS_SOURCE="${ROOT_DIR}/object_catalogs"
+WALLPAPERS_SOURCE="${ROOT_DIR}/frontend/public/wallpapers"
+RELEASES_DIR="${ROOT_DIR}/releases"
+
+if [ "$(uname -s)" != "Darwin" ]; then
+  echo "This script can only build the macOS release on macOS."
+  exit 1
+fi
+
+if [ ! -x "${PYTHON}" ]; then
+  echo "Project Python was not found: ${PYTHON}"
+  echo "Create the project venv with Python ${PYTHON_VERSION} first."
+  exit 1
+fi
+
+ACTUAL_PYTHON_VERSION="$(${PYTHON} -c 'import platform; print(platform.python_version())')"
+if [ "${ACTUAL_PYTHON_VERSION}" != "${PYTHON_VERSION}" ]; then
+  echo "Python ${PYTHON_VERSION} is required; found ${ACTUAL_PYTHON_VERSION}."
+  exit 1
+fi
+
+VERSION="$(sed -n 's/^BACKEND_VERSION *= *"\([^"]*\)".*/\1/p' "${ROOT_DIR}/backend/app/version.py" | head -n 1)"
+if [ -z "${VERSION}" ]; then
+  echo "BACKEND_VERSION was not found in backend/app/version.py."
+  exit 1
+fi
+
+SAFE_VERSION="$(printf "%s" "${VERSION}" | sed 's/[^0-9A-Za-z._-]/-/g; s/-\{2,\}/-/g; s/^-//; s/-$//')"
+PLIST_VERSION="$(printf "%s" "${VERSION}" | sed -n 's/^\([0-9][0-9]*\(\.[0-9][0-9]*\)\{1,2\}\).*/\1/p')"
+if [ -z "${PLIST_VERSION}" ]; then
+  echo "BACKEND_VERSION must start with a numeric macOS version, for example 0.1.0."
+  exit 1
+fi
+ARCH="$(uname -m)"
+STAMP="$(date +%Y%m%d-%H%M%S)"
+RELEASE_NAME="ASTROLoger-${SAFE_VERSION}-macos-${ARCH}-${STAMP}"
+STAGE_DIR="${RELEASES_DIR}/${RELEASE_NAME}"
+ZIP_PATH="${RELEASES_DIR}/${RELEASE_NAME}.zip"
+
+echo "Cleaning previous macOS build workspace..."
+rm -rf "${BUILD_ROOT}"
+mkdir -p "${BUILD_ROOT}" "${RELEASES_DIR}"
+
+echo "Checking the locked Python environment..."
+"${PYTHON}" -m pip install -r "${ROOT_DIR}/backend/requirements.lock.txt"
+"${PYTHON}" -m pip install "pyinstaller==${PYINSTALLER_VERSION}"
+"${PYTHON}" -m pip check
+
+echo "Building the frontend..."
+npm --prefix "${ROOT_DIR}/frontend" ci
+VITE_EXTERNAL_LOCALES=1 npm --prefix "${ROOT_DIR}/frontend" run build
+
+rm -rf "${BUILD_LICENSES_DIR}"
+cp -R "${ROOT_DIR}/Licenses" "${BUILD_LICENSES_DIR}"
+
+PYINSTALLER_LICENSE="$(${PYTHON} -c 'from importlib.metadata import distribution; d=distribution("pyinstaller"); print(next(str(d.locate_file(f)) for f in d.files if str(f).endswith("licenses/COPYING.txt")))')"
+PYINSTALLER_HOOKS_LICENSE="$(${PYTHON} -c 'from importlib.metadata import distribution; d=distribution("pyinstaller-hooks-contrib"); print(next(str(d.locate_file(f)) for f in d.files if str(f).endswith("licenses/LICENSE")))')"
+cp "${PYINSTALLER_LICENSE}" "${BUILD_LICENSES_DIR}/PYINSTALLER_COPYING.txt"
+cp "${PYINSTALLER_HOOKS_LICENSE}" "${BUILD_LICENSES_DIR}/PYINSTALLER_HOOKS_CONTRIB_LICENSE.txt"
+
+echo "Generating the dependency manifest..."
+DEPENDENCIES_FILE="${DEPENDENCIES_FILE}" \
+PYTHONPATH="${ROOT_DIR}/backend" \
+"${PYTHON}" -c 'import os; from pathlib import Path; from app.services.dependency_manifest_service import write_dependency_manifest; write_dependency_manifest(Path(os.environ["DEPENDENCIES_FILE"]))'
+
+rm -rf "${PYINSTALLER_WORK}" "${PYINSTALLER_DIST}"
+
+echo "Building ASTROLoger.app..."
+ASTROLOGER_BUILD_VERSION="${PLIST_VERSION}" \
+ASTROLOGER_DEPENDENCIES_MANIFEST="${DEPENDENCIES_FILE}" \
+ASTROLOGER_LICENSES_DIR="${BUILD_LICENSES_DIR}" \
+PYINSTALLER_CONFIG_DIR="${PYINSTALLER_CONFIG_DIR:-${BUILD_ROOT}/pyinstaller-config}" \
+"${PYTHON}" -m PyInstaller \
+  --noconfirm \
+  --clean \
+  --workpath "${PYINSTALLER_WORK}" \
+  --distpath "${PYINSTALLER_DIST}" \
+  "${ROOT_DIR}/packaging/macos/ASTROLoger.spec"
+
+APP_PATH="${PYINSTALLER_DIST}/ASTROLoger.app"
+if [ ! -d "${APP_PATH}" ]; then
+  echo "PyInstaller did not create ${APP_PATH}."
+  exit 1
+fi
+
+SELECTED_PLUGINS="$("${PYTHON}" - "${ROOT_DIR}/plugins/plugins.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+selection_path = Path(sys.argv[1])
+selection_text = selection_path.read_text(encoding="utf-8") if selection_path.is_file() else ""
+selection = json.loads(selection_text) if selection_text.strip() else []
+if not isinstance(selection, list) or any(not isinstance(name, str) for name in selection):
+    raise SystemExit("plugins/plugins.json must contain a JSON array of plugin folder names")
+print("\n".join(selection))
+PY
+)"
+
+while IFS= read -r PLUGIN_NAME; do
+  [ -n "${PLUGIN_NAME}" ] || continue
+  for REQUIRED_FILE in manifest.json backend/plugin.py frontend/PluginComponent.vue; do
+    if [ ! -f "${APP_PATH}/Contents/Resources/plugins/${PLUGIN_NAME}/${REQUIRED_FILE}" ]; then
+      echo "Plugin ${PLUGIN_NAME} is missing from the app bundle: ${REQUIRED_FILE}" >&2
+      exit 1
+    fi
+  done
+done <<< "${SELECTED_PLUGINS}"
+
+codesign --force --deep --sign - "${APP_PATH}"
+codesign --verify --deep --strict "${APP_PATH}"
+
+mkdir -p "${STAGE_DIR}"
+ditto "${APP_PATH}" "${STAGE_DIR}/ASTROLoger.app"
+mkdir -p "${STAGE_DIR}/plugins"
+cp "${ROOT_DIR}/README.md" "${STAGE_DIR}/README.md"
+cp "${ROOT_DIR}/README_RU.md" "${STAGE_DIR}/README_RU.md"
+cp -R "${BUILD_LICENSES_DIR}" "${STAGE_DIR}/Licenses"
+
+if [ -d "${STAR_CATALOGS_SOURCE}" ]; then
+  mkdir -p "${STAGE_DIR}/object_catalogs"
+  ditto "${STAR_CATALOGS_SOURCE}" "${STAGE_DIR}/object_catalogs"
+fi
+
+if [ -d "${WALLPAPERS_SOURCE}" ]; then
+  mkdir -p "${STAGE_DIR}/wallpapers"
+  ditto "${WALLPAPERS_SOURCE}" "${STAGE_DIR}/wallpapers"
+fi
+
+find "${STAGE_DIR}" \( -name ".DS_Store" -o -name "._*" \) -type f -delete
+find "${STAGE_DIR}" -name "__MACOSX" -type d -prune -exec rm -rf {} +
+
+COPYFILE_DISABLE=1 ditto -c -k --norsrc --keepParent "${STAGE_DIR}" "${ZIP_PATH}"
+if zipinfo -1 "${ZIP_PATH}" | grep -E '(^|/)(\.DS_Store|__MACOSX|\._)' >/dev/null; then
+  echo "Release archive contains macOS metadata files." >&2
+  exit 1
+fi
+CHECKSUM="$(shasum -a 256 "${ZIP_PATH}" | awk '{print $1}')"
+printf "%s  %s\n" "${CHECKSUM}" "$(basename "${ZIP_PATH}")" > "${ZIP_PATH}.sha256"
+
+echo
+echo "Release folder:"
+echo "${STAGE_DIR}"
+echo
+echo "Release archive:"
+echo "${ZIP_PATH}"
+echo
+echo "SHA-256:"
+echo "${CHECKSUM}"
+echo
+
+echo "Cleaning successful macOS build workspace..."
+rm -rf "${BUILD_ROOT}"
+
+if [ "${ASTROLOGER_RELEASE_NO_PAUSE:-0}" != "1" ]; then
+  read -r -p "Press Enter to close..."
+fi

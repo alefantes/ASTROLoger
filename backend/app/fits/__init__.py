@@ -1,0 +1,2 @@
+"""FITS support for ASTROLoger."""
+

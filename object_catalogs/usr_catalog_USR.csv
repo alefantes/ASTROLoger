@@ -1,0 +1,21 @@
+catalog,number,common_name,ra,dec,object_type,magnitude
+USR,1,Cygnus Nova 01,19:08:42.15,+31:18:24.6,Nova,5.20
+USR,2,Cygnus Supernova 01,19:16:08.72,+36:42:11.3,Supernova,6.10
+USR,3,Cygnus Nova 02,19:24:35.41,+42:08:37.9,Nova,7.35
+USR,4,Cygnus Supernova 02,19:32:18.06,+48:27:55.1,Supernova,8.20
+USR,5,Cygnus Nova 03,19:41:52.83,+52:14:09.4,Nova,6.75
+USR,6,Cygnus Supernova 03,19:50:27.39,+57:03:42.8,Supernova,9.10
+USR,7,Cygnus Nova 04,19:58:14.67,+33:51:18.2,Nova,5.85
+USR,8,Cygnus Supernova 04,20:06:49.21,+38:26:07.5,Supernova,7.90
+USR,9,Cygnus Nova 05,20:15:33.84,+44:17:52.6,Nova,6.40
+USR,10,Cygnus Supernova 05,20:24:07.56,+49:38:21.9,Supernova,8.65
+USR,11,Cygnus Nova 06,20:32:45.18,+54:12:44.3,Nova,5.60
+USR,12,Cygnus Supernova 06,20:41:19.73,+59:04:16.7,Supernova,9.40
+USR,13,Cygnus Nova 07,20:49:58.42,+30:36:29.1,Nova,7.15
+USR,14,Cygnus Supernova 07,20:58:31.09,+35:48:53.4,Supernova,8.05
+USR,15,Cygnus Nova 08,21:07:16.64,+41:22:08.8,Nova,6.25
+USR,16,Cygnus Supernova 08,21:15:43.27,+46:55:31.2,Supernova,9.25
+USR,17,Cygnus Nova 09,21:24:20.91,+51:39:47.6,Nova,5.95
+USR,18,Cygnus Supernova 09,21:32:57.38,+56:18:12.5,Supernova,8.80
+USR,19,Cygnus Nova 10,21:41:34.76,+39:07:26.9,Nova,7.50
+USR,20,Cygnus Supernova 10,21:50:11.43,+47:31:58.4,Supernova,9.60

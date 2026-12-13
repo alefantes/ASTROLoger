@@ -1,0 +1,27 @@
+{
+  "name": "weather",
+  "version": "0.1.0",
+  "minimal_astrologer_version": "1.1.0",
+  "minimum_frontend_version": "1.1.0",
+  "display_name": "Weather",
+  "description": "Weather plugin for Astrologer",
+  "frontend": {
+    "mounts": [
+      {
+        "id": "weather-route",
+        "zone": "routes",
+        "path": "/weather",
+        "name": "PluginWeather",
+        "component": "PluginComponent.vue"
+      },
+      {
+        "id": "weather-menu",
+        "zone": "main_menu",
+        "path": "/weather",
+        "title": "Weather",
+        "icon": "mdi-weather-partly-cloudy",
+        "order": 85
+      }
+    ]
+  }
+}

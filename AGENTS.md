@@ -1,0 +1,9 @@
+# Project Instructions
+
+- When changing Python or JavaScript dependencies, always update both notice files: `Licenses/THIRD_PARTY_NOTICES.md` and `Licenses/THIRD_PARTY_NOTICES_RU.md`.
+- For frontend UI changes, preserve the established ASTROLoger visual style in both light and dark themes. Inspect existing theme tokens and nearby components first, reuse branded components such as `frontend/src/components/elements/Switch.vue`, and avoid default unstyled controls or hard-coded single-theme colors.
+- When creating frontend page sections, plugin UI, or other interface elements, first reuse a suitable component from `frontend/src/components/elements/`. Prefer the branded shared elements; create a new component only when no existing element fits.
+- When moving an existing UI into a reusable API element or its preview, preserve the source markup, classes, styling, and data. Do not invent or embellish content; use the original source data and wording.
+- Never modify any file or component under `frontend/src/components/elements/` without separate, explicit permission from the user for that specific shared element. Reuse these components through their existing public props and slots, follow a working usage example, and keep screen-specific layout adjustments in the consuming view.
+- Do not use `:global(...)` or add component-specific styles to app-wide stylesheets. Keep styles scoped to the component root; when Vuetify child internals need styling, use a locally scoped `:deep(...)` selector anchored to that component root. Avoid selectors that can affect other views or plugins.
+- Plugin-owned settings UI belongs to the plugin's settings component. `SettingsView` should only select and mount the requested plugin in the `plugin_settings` zone; it must not hard-code a plugin's dialog, content, or action buttons. The plugin component owns its dialog and should use the shared `DialogWindow` API for its title, content, and action slots.

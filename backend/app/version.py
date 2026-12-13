@@ -1,0 +1,2 @@
+BACKEND_VERSION = "1.3.0-Klepp_beta1"
+API_VERSION = "v1"

@@ -1,0 +1,21 @@
+{
+  "name": "backup",
+  "version": "0.1.0",
+  "minimal_astrologer_version": "1.1.0",
+  "minimum_frontend_version": "1.0.0",
+  "display_name": "Backup Plugin",
+  "description": "Creates a backup copy of the database",
+  "frontend": {
+    "component": "PluginComponent.vue",
+    "zones": [
+      {
+        "zone": "settings",
+        "order": 10,
+        "title": "Backup",
+        "id": "settings-main",
+        "description": "Creates a backup copy of astrologer.db",
+        "anchor": "system"
+      }
+    ]
+  }
+}

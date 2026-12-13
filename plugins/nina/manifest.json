@@ -1,0 +1,40 @@
+{
+  "name": "nina",
+  "version": "0.3.0",
+  "minimal_astrologer_version": "1.2.0",
+  "minimum_frontend_version": "1.2.0",
+  "display_name": "NINA Connector",
+  "description": "Импорт сессий из плагина ASTROLoger Connector для N.I.N.A.",
+  "settings": {
+    "component": "PluginComponent.vue"
+  },
+  "locales": {
+    "en": "locales/en.json",
+    "ru": "locales/ru.json"
+  },
+  "frontend": {
+    "mounts": [
+      {
+        "id": "nina-session-action",
+        "zone": "sessions_list_actions",
+        "order": 50,
+        "title": "NINA Connector",
+        "component": "PluginComponent.vue"
+      },
+      {
+        "id": "nina-equipment-action",
+        "zone": "equipment_list_actions",
+        "order": 50,
+        "title": "NINA Connector",
+        "component": "PluginComponent.vue"
+      },
+      {
+        "id": "nina-optical-train-action",
+        "zone": "optical_train_list_actions",
+        "order": 50,
+        "title": "NINA Connector",
+        "component": "PluginComponent.vue"
+      }
+    ]
+  }
+}

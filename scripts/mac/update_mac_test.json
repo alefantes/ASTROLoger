@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0-Klepp_beta2",
+  "build": 100000002,
+  "release_url": "https://github.com/alefantes/ASTROLoger_Releases/releases/tag/v1.0.0-Klepp_beta1",
+  "macos_arm64": {
+    "url": "https://github.com/alefantes/ASTROLoger_Releases/releases/download/v1.0.0-Klepp_beta1/ASTROLoger-1.0.0-Klepp_beta1-macos-arm64-20260830-144228.zip",
+    "sha256": "b89dc56786ffaed8375fe4bf393d868a41951325bfa11e7bca3fe9c547481bbb"
+  }
+}

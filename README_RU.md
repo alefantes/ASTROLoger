@@ -112,16 +112,16 @@ CLA.
 
 См.:
 
-- `Licenses/LICENSE` для публичной лицензии;
-- `Licenses/NOTICE` для обязательных уведомлений и атрибуции;
+- `Licenses/LICENSE.md` для публичной лицензии;
+- `Licenses/NOTICE.md` для обязательных уведомлений и атрибуции;
 - `Licenses/THIRD_PARTY_NOTICES.md` для сторонних компонентов и данных;
 - `Licenses/CONTRIBUTING.md` и `Licenses/CONTRIBUTOR_LICENSE_AGREEMENT.md` перед отправкой
   вклада.
 
 ## Русские версии
 
-Русские версии доступны в `README_RU.md`, `Licenses/LICENSE_RU`,
-`Licenses/NOTICE_RU`, `Licenses/THIRD_PARTY_NOTICES_RU.md`,
+Русские версии доступны в `README_RU.md`, `Licenses/LICENSE_RU.md`,
+`Licenses/NOTICE_RU.md`, `Licenses/THIRD_PARTY_NOTICES_RU.md`,
 `Licenses/CONTRIBUTING_RU.md`, `Licenses/CONTRIBUTOR_LICENSE_AGREEMENT_RU.md`,
 `.github/PULL_REQUEST_TEMPLATE_RU.md`, `docs/licensing_plan_RU.md` и документах `plugins/*_RU.md`. В случае любого расхождения, неоднозначности или
 конфликта между языковыми версиями преимущественную силу имеет русский текст.

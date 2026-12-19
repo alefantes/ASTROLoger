@@ -110,16 +110,16 @@ damage. Their use is at the user's own risk.
 
 See:
 
-- `Licenses/LICENSE` for the public license;
-- `Licenses/NOTICE` for required notices and attribution;
+- `Licenses/LICENSE.md` for the public license;
+- `Licenses/NOTICE.md` for required notices and attribution;
 - `Licenses/THIRD_PARTY_NOTICES.md` for third-party components and data;
 - `Licenses/CONTRIBUTING.md` and `Licenses/CONTRIBUTOR_LICENSE_AGREEMENT.md` before submitting a
   contribution.
 
 ## Russian Translations
 
-Russian versions are available in `README_RU.md`, `Licenses/LICENSE_RU`,
-`Licenses/NOTICE_RU`, `Licenses/THIRD_PARTY_NOTICES_RU.md`,
+Russian versions are available in `README_RU.md`, `Licenses/LICENSE_RU.md`,
+`Licenses/NOTICE_RU.md`, `Licenses/THIRD_PARTY_NOTICES_RU.md`,
 `Licenses/CONTRIBUTING_RU.md`, `Licenses/CONTRIBUTOR_LICENSE_AGREEMENT_RU.md`,
 `.github/PULL_REQUEST_TEMPLATE_RU.md`, `docs/licensing_plan_RU.md`, and the
 `plugins/*_RU.md` documents. If there is any discrepancy, ambiguity, or

@@ -28,7 +28,7 @@ pydantic_core==2.27.2
 pyparsing==3.3.2
 pyerfa==2.0.1.5
 python-dotenv==1.2.2
-python-multipart==0.0.20
+python-multipart==0.0.31
 PyYAML==6.0.3
 rasterio==1.4.3
 SQLAlchemy==2.0.36

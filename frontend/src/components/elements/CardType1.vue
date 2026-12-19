@@ -8,20 +8,30 @@
     :aria-label="ariaLabel"
   >
     <span class="card-type-1__icon">
-      <v-icon :icon="icon" />
+      <slot name="icon">
+        <v-icon :icon="icon" />
+      </slot>
     </span>
 
     <span class="card-type-1__content">
-      <strong class="card-type-1__title">{{ title }}</strong>
-      <small class="card-type-1__description">{{ description }}</small>
+      <strong class="card-type-1__title">
+        <slot name="title">{{ title }}</slot>
+      </strong>
+      <small class="card-type-1__description">
+        <slot name="description">{{ description }}</slot>
+      </small>
     </span>
 
-    <v-icon
-      v-if="href"
-      icon="mdi-open-in-new"
-      size="17"
-      class="card-type-1__open"
-    />
+    <span class="card-type-1__trailing">
+      <slot name="trailing">
+        <v-icon
+          v-if="href"
+          icon="mdi-open-in-new"
+          size="17"
+          class="card-type-1__open"
+        />
+      </slot>
+    </span>
   </component>
 </template>
 
@@ -31,15 +41,15 @@ import { computed } from 'vue'
 const props = defineProps({
   title: {
     type: String,
-    required: true
+    default: ''
   },
   description: {
     type: String,
-    required: true
+    default: ''
   },
   icon: {
     type: String,
-    required: true
+    default: ''
   },
   href: {
     type: String,
@@ -116,5 +126,11 @@ const ariaLabel = computed(() => props.href ? `${props.title}: ${props.descripti
 .card-type-1__open {
   justify-self: end;
   color: rgba(var(--v-theme-on-surface), 0.48);
+}
+
+.card-type-1__trailing {
+  display: inline-flex;
+  justify-self: end;
+  align-items: center;
 }
 </style>

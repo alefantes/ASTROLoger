@@ -2,26 +2,34 @@
   <article class="card-type-2">
     <div class="card-type-2__heading">
       <span class="card-type-2__icon">
-        <v-icon :icon="icon" />
+        <slot name="icon">
+          <v-icon :icon="icon" />
+        </slot>
       </span>
 
       <div class="card-type-2__content">
-        <strong class="card-type-2__title">{{ title }}</strong>
-        <p class="card-type-2__description">{{ description }}</p>
+        <strong class="card-type-2__title">
+          <slot name="title">{{ title }}</slot>
+        </strong>
+        <p class="card-type-2__description">
+          <slot name="description">{{ description }}</slot>
+        </p>
       </div>
     </div>
 
-    <div v-if="links.length" class="card-type-2__links">
-      <a
-        v-for="link in links"
-        :key="link.href"
-        :href="link.href"
-        :target="link.target || target"
-        :rel="link.rel || rel"
-      >
-        <v-icon :icon="link.icon" size="17" />
-        {{ link.label }}
-      </a>
+    <div v-if="$slots.links || links.length" class="card-type-2__links">
+      <slot name="links">
+        <a
+          v-for="link in links"
+          :key="link.href"
+          :href="link.href"
+          :target="link.target || target"
+          :rel="link.rel || rel"
+        >
+          <v-icon :icon="link.icon" size="17" />
+          {{ link.label }}
+        </a>
+      </slot>
     </div>
   </article>
 </template>
@@ -30,15 +38,15 @@
 defineProps({
   title: {
     type: String,
-    required: true
+    default: ''
   },
   description: {
     type: String,
-    required: true
+    default: ''
   },
   icon: {
     type: String,
-    required: true
+    default: ''
   },
   links: {
     type: Array,

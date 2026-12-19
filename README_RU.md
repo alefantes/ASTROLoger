@@ -40,7 +40,8 @@ py -3.13 -m venv venv
 .\venv\Scripts\python.exe -m pip install --upgrade pip
 & .\scripts\win\install_release_windows_deps.bat
 .\venv\Scripts\python.exe -m pip check
-npm.cmd --prefix frontend ci
+cd frontend
+npm install
 ```
 
 Убедитесь, что `py -3.13 --version` выводит `Python 3.13.12`. Windows-скрипт
@@ -56,12 +57,14 @@ python3.13 -m venv venv
 ./venv/bin/python -m pip install --upgrade pip
 bash scripts/mac/install_release_macos_deps.sh
 ./venv/bin/python -m pip check
-npm --prefix frontend ci
+cd frontend
+npm install
 ```
 
 Убедитесь, что `python3.13 --version` выводит `Python 3.13.12`. Скрипт macOS
 устанавливает закреплённые зависимости backend и инструмент релизной сборки.
-Команда npm устанавливает зависимости frontend из `frontend/package-lock.json`.
+Для установки зависимостей frontend перейдите в `frontend/` и выполните
+`npm install`.
 
 ## Коммерческое и иное лицензирование
 

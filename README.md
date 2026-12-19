@@ -38,7 +38,8 @@ py -3.13 -m venv venv
 .\venv\Scripts\python.exe -m pip install --upgrade pip
 & .\scripts\win\install_release_windows_deps.bat
 .\venv\Scripts\python.exe -m pip check
-npm.cmd --prefix frontend ci
+cd frontend
+npm install
 ```
 
 Check that `py -3.13 --version` prints `Python 3.13.12`. The Windows script
@@ -54,12 +55,13 @@ python3.13 -m venv venv
 ./venv/bin/python -m pip install --upgrade pip
 bash scripts/mac/install_release_macos_deps.sh
 ./venv/bin/python -m pip check
-npm --prefix frontend ci
+cd frontend
+npm install
 ```
 
 Check that `python3.13 --version` prints `Python 3.13.12`. The macOS script
-installs the locked backend dependencies and the release build tool. The npm
-command installs the frontend dependencies from `frontend/package-lock.json`.
+installs the locked backend dependencies and the release build tool. Run
+`npm install` inside `frontend/` to install the frontend dependencies.
 
 ## Commercial and Other Licensing
 

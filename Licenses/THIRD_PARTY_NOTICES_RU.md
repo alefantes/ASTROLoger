@@ -130,6 +130,7 @@ Dev-only зависимости Python перечислены в `backend/dev-re
 | @fullcalendar/interaction | ^6.1.20 | MIT | https://github.com/fullcalendar/fullcalendar |
 | @fullcalendar/timegrid | ^6.1.20 | MIT | https://github.com/fullcalendar/fullcalendar |
 | @fullcalendar/vue3 | ^6.1.20 | MIT | https://github.com/fullcalendar/fullcalendar |
+| @maplibre/maplibre-gl-leaflet | ^0.1.4 | ISC | https://github.com/maplibre/maplibre-gl-leaflet |
 | @mdi/font | 7.2.96 | Apache-2.0 | https://github.com/Templarian/MaterialDesign-Webfont |
 | @vue-leaflet/vue-leaflet | ^0.10.1 | MIT | https://github.com/vue-leaflet/vue-leaflet |
 | @vueup/vue-quill | ^1.2.0 | MIT | https://github.com/vueup/vue-quill |
@@ -137,6 +138,7 @@ Dev-only зависимости Python перечислены в `backend/dev-re
 | dompurify | ^3.4.0 | MPL-2.0 OR Apache-2.0 | https://github.com/cure53/DOMPurify |
 | leaflet | ^1.9.4 | BSD-2-Clause | https://github.com/Leaflet/Leaflet |
 | localforage | ^1.10.0 | Apache-2.0 | https://github.com/localForage/localForage |
+| maplibre-gl | ^6.4.1 | BSD-3-Clause | https://github.com/maplibre/maplibre-gl-js |
 | pinia | ^2.1.7 | MIT | https://github.com/vuejs/pinia |
 | vue | ^3.3.8 | MIT | https://github.com/vuejs/core |
 | vue-i18n | ^9.14.5 | MIT | https://github.com/intlify/vue-i18n |
@@ -300,6 +302,26 @@ Dev-only зависимости Python перечислены в `backend/dev-re
 <!-- END GENERATED NPM INVENTORY -->
 
 Примечание к релизу: сохраняйте файлы лицензий npm-пакетов при распространении собранного приложения либо создавайте объединенный файл npm-уведомлений во время релиза.
+
+## Сервис прогнозов погоды Open-Meteo
+
+Плагин погоды во время работы запрашивает текущие условия и прогнозы по адресу
+`https://api.open-meteo.com/v1/forecast`. Данные прогнозов не включаются в
+дистрибутив ASTROLoger.
+
+- Поставщик: Open-Meteo
+- Сервис и атрибуция: https://open-meteo.com/
+- Лицензия данных и требования атрибуции: https://open-meteo.com/en/license
+- Условия бесплатного API: https://open-meteo.com/en/terms
+- Лицензия данных API: Creative Commons Attribution 4.0 International (CC BY 4.0)
+- Текст лицензии: https://creativecommons.org/licenses/by/4.0/
+
+Бесплатный API предназначен для некоммерческого использования. Open-Meteo
+требует видимую ссылку на свой сайт рядом с отображаемыми данными о погоде.
+Плагин показывает эту атрибуцию и рассчитывает на основе полученных значений
+собственную оценку условий для астрофотографии. Коммерческое использование API
+требует отдельных условий сервиса. Серверный код Open-Meteo не включается в
+дистрибутив ASTROLoger.
 
 ## Basemap OpenFreeMap и OpenStreetMap
 

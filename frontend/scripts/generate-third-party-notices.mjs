@@ -78,9 +78,10 @@ for (const target of noticeTargets) {
     )
   }
 
+  const lineEnding = current.includes('\r\n') ? '\r\n' : '\n'
   const next =
     current.slice(0, start) +
-    inventory +
+    inventory.replaceAll('\n', lineEnding) +
     current.slice(end + END_MARKER.length)
 
   if (process.argv.includes('--check')) {

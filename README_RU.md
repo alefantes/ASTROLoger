@@ -23,6 +23,46 @@ GitHub может отдельно разрешать пользователям
 подготовки и отправки pull request. Никакой вклад, модуль или плагин не
 становится частью официального проекта без одобрения Alefantes.
 
+## Установка из исходного кода
+
+Установите Python **3.13.12** с [официальной страницы выпуска](https://www.python.org/downloads/release/python-31312/)
+и Node.js **22.12 или новее** с npm. Скрипты проекта требуют именно эту версию
+Python. Выполняйте команды из корня репозитория: виртуальное окружение будет
+создано в папке `venv/`. Если копия проекта находится в другом месте, замените
+путь в команде `cd`. Активировать окружение не требуется.
+
+### Windows (PowerShell)
+
+```powershell
+cd 'D:\Project Astrologer\ASTROLoger'
+py -3.13 --version
+py -3.13 -m venv venv
+.\venv\Scripts\python.exe -m pip install --upgrade pip
+& .\scripts\win\install_release_windows_deps.bat
+.\venv\Scripts\python.exe -m pip check
+npm.cmd --prefix frontend ci
+```
+
+Убедитесь, что `py -3.13 --version` выводит `Python 3.13.12`. Windows-скрипт
+устанавливает закреплённые зависимости backend без `uvloop`, который не
+поддерживает Windows, а также инструмент релизной сборки.
+
+### macOS (Терминал)
+
+```bash
+cd /path/to/ASTROLoger
+python3.13 --version
+python3.13 -m venv venv
+./venv/bin/python -m pip install --upgrade pip
+bash scripts/mac/install_release_macos_deps.sh
+./venv/bin/python -m pip check
+npm --prefix frontend ci
+```
+
+Убедитесь, что `python3.13 --version` выводит `Python 3.13.12`. Скрипт macOS
+устанавливает закреплённые зависимости backend и инструмент релизной сборки.
+Команда npm устанавливает зависимости frontend из `frontend/package-lock.json`.
+
 ## Коммерческое и иное лицензирование
 
 Коммерческое использование, организационное использование, коммерческое распространение,

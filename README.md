@@ -21,6 +21,46 @@ build, and test code in a public GitHub fork only to prepare and submit a pull
 request. No contribution, module, or plugin becomes part of the official
 project without approval from Alefantes.
 
+## Installation from source
+
+Install Python **3.13.12** from the [official release page](https://www.python.org/downloads/release/python-31312/)
+and Node.js **22.12 or newer** with npm. The project scripts require this exact Python version.
+Run the commands below from the repository root; the virtual environment will
+be created in `venv/`. Replace the `cd` path if your clone is elsewhere. You
+do not need to activate the virtual environment.
+
+### Windows (PowerShell)
+
+```powershell
+cd 'D:\Project Astrologer\ASTROLoger'
+py -3.13 --version
+py -3.13 -m venv venv
+.\venv\Scripts\python.exe -m pip install --upgrade pip
+& .\scripts\win\install_release_windows_deps.bat
+.\venv\Scripts\python.exe -m pip check
+npm.cmd --prefix frontend ci
+```
+
+Check that `py -3.13 --version` prints `Python 3.13.12`. The Windows script
+installs the locked backend dependencies without `uvloop`, which does not
+support Windows, and installs the release build tool.
+
+### macOS (Terminal)
+
+```bash
+cd /path/to/ASTROLoger
+python3.13 --version
+python3.13 -m venv venv
+./venv/bin/python -m pip install --upgrade pip
+bash scripts/mac/install_release_macos_deps.sh
+./venv/bin/python -m pip check
+npm --prefix frontend ci
+```
+
+Check that `python3.13 --version` prints `Python 3.13.12`. The macOS script
+installs the locked backend dependencies and the release build tool. The npm
+command installs the frontend dependencies from `frontend/package-lock.json`.
+
 ## Commercial and Other Licensing
 
 Commercial use, organizational use, commercial distribution, hosting, resale,

@@ -144,6 +144,14 @@
             </div>
           </v-col>
         </v-row>
+        <a
+          class="weather-attribution"
+          href="https://open-meteo.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ wt('dataSource') }}
+        </a>
       </template>
     </DialogCard>
   </v-container>
@@ -162,6 +170,7 @@ const messages = {
     myPlace: 'My place',
     loading: 'Loading weather...',
     dailyForecast: 'Daily forecast',
+    dataSource: 'Weather data by Open-Meteo.com',
     cloudCover: 'Cloud cover',
     updatedNow: 'Updated now',
     humidity: 'Humidity',
@@ -216,6 +225,7 @@ const messages = {
     myPlace: 'Моё место',
     loading: 'Загружаю погоду...',
     dailyForecast: 'Прогноз по дням',
+    dataSource: 'Данные о погоде: Open-Meteo.com',
     cloudCover: 'Облачность',
     updatedNow: 'Обновлено сейчас',
     humidity: 'Влажность',
@@ -627,6 +637,14 @@ onMounted(loadWeather)
   justify-content: center;
   gap: 14px;
   color: var(--astro-muted);
+}
+
+.weather-attribution {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--astro-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 700px) {

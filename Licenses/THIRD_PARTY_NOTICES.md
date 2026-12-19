@@ -130,6 +130,7 @@ Direct JavaScript dependencies are listed in `frontend/package.json`; the full r
 | @fullcalendar/interaction | ^6.1.20 | MIT | https://github.com/fullcalendar/fullcalendar |
 | @fullcalendar/timegrid | ^6.1.20 | MIT | https://github.com/fullcalendar/fullcalendar |
 | @fullcalendar/vue3 | ^6.1.20 | MIT | https://github.com/fullcalendar/fullcalendar |
+| @maplibre/maplibre-gl-leaflet | ^0.1.4 | ISC | https://github.com/maplibre/maplibre-gl-leaflet |
 | @mdi/font | 7.2.96 | Apache-2.0 | https://github.com/Templarian/MaterialDesign-Webfont |
 | @vue-leaflet/vue-leaflet | ^0.10.1 | MIT | https://github.com/vue-leaflet/vue-leaflet |
 | @vueup/vue-quill | ^1.2.0 | MIT | https://github.com/vueup/vue-quill |
@@ -137,6 +138,7 @@ Direct JavaScript dependencies are listed in `frontend/package.json`; the full r
 | dompurify | ^3.4.0 | MPL-2.0 OR Apache-2.0 | https://github.com/cure53/DOMPurify |
 | leaflet | ^1.9.4 | BSD-2-Clause | https://github.com/Leaflet/Leaflet |
 | localforage | ^1.10.0 | Apache-2.0 | https://github.com/localForage/localForage |
+| maplibre-gl | ^6.4.1 | BSD-3-Clause | https://github.com/maplibre/maplibre-gl-js |
 | pinia | ^2.1.7 | MIT | https://github.com/vuejs/pinia |
 | vue | ^3.3.8 | MIT | https://github.com/vuejs/core |
 | vue-i18n | ^9.14.5 | MIT | https://github.com/intlify/vue-i18n |
@@ -300,6 +302,25 @@ edit this table manually; run `npm run notices:update` in `frontend/`.
 <!-- END GENERATED NPM INVENTORY -->
 
 Release note: preserve npm package license files when distributing a built application, or generate a bundled npm notice file during release.
+
+## Open-Meteo Weather Forecast Service
+
+The weather plugin requests current conditions and forecasts from
+`https://api.open-meteo.com/v1/forecast` at runtime. Forecast data are not
+bundled with ASTROLoger.
+
+- Provider: Open-Meteo
+- Service and attribution: https://open-meteo.com/
+- Data license and attribution requirements: https://open-meteo.com/en/license
+- Free API terms: https://open-meteo.com/en/terms
+- API data license: Creative Commons Attribution 4.0 International (CC BY 4.0)
+- License text: https://creativecommons.org/licenses/by/4.0/
+
+The free API is for noncommercial use. Open-Meteo requires a visible link to
+its website next to displayed weather data. The weather plugin displays this
+credit and uses the returned values to calculate an ASTROLoger-specific
+astrophotography conditions score. Commercial use of the API requires separate
+service terms. ASTROLoger does not bundle Open-Meteo server code.
 
 ## OpenFreeMap and OpenStreetMap Basemap
 

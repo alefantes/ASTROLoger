@@ -16,4 +16,3 @@ backend/*.db
 backend/*.db.backup-*
 backend/data/dependencies.json
 .DS_Store
-assets/
